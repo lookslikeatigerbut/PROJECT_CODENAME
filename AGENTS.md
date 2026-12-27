@@ -39,7 +39,8 @@ PROJECT_CODENAME/
 │   └── echoes/                 # 시간차 인과 및 회차 계승 이벤트 데이터
 │
 ├── 05_TOOLS/                   # 0토큰 Python 자동화 스크립트
-│   └── (validate_content.py, pack_anchor.py 등 추가 예정)
+│   ├── drive_sync_map.json     # Drive Project_Context 단방향 동기화 허용 목록
+│   └── sync_drive_context.py   # GitHub → Drive 변경분 단방향 동기화 (SHA-256 캐시)
 │
 └── 06_REVIEWS/                 # 챕터 단위 독립 톤 검수 기록 & 플레이테스트 로그
 ```
@@ -60,6 +61,7 @@ PROJECT_CODENAME/
 1. **경량 앵커 팩 주입:** 새 웹 채팅방을 열 때 레포 전체를 올리지 않고 `02_ANCHOR_PACK/SESSION_ANCHOR.md` + 현재 작업 대상 파일 1~2개만 첨부한다.
 2. **1세션 = 1모듈 원칙:** 세션당 목적을 하나로 제한한다(예: "인물 A 모티브 대조", "1챕터 사건 카드 1~5번 작성", "엔진 판정 로직 수정"). 합의된 산출물은 즉시 레포 파일에 반영하고 세션을 종료한다.
 3. **세션 종료 기록:** 작업 완료 후 `CURRENT_CONTEXT.md`에 `[완료 항목 / 수정 파일 / 다음 1개 액션]`만 짧게 남긴다.
+4. **Drive 단방향 동기화:** Git 커밋·푸시 성공 직후 `python3 05_TOOLS/sync_drive_context.py`를 실행한다. 실패 시 경고만 보고하고 세이브는 완료 처리한다.
 
 ## 5. Engineering & Content Invariants (경량 기계적 게이트)
 - **엔진–콘텐츠 완전 분리:** `03_ENGINE/` 코드 내부에 대사, 사건 텍스트, 특정 인물 이름을 하드코딩하지 않는다. 모든 서사 데이터는 `04_CONTENT/`에서 로드한다.

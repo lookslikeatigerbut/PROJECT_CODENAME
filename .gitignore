@@ -18,3 +18,4 @@ venv/
 .env.local
 *.tmp
 *.log
+.drive_sync_cache.json*
