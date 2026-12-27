@@ -11,7 +11,7 @@ import {
   getVisibleVoices,
 } from "../core/state.js";
 
-const DEFAULT_FETCH_PATH = "../04_CONTENT/chapters/pilot_smoke_test.json";
+const DEFAULT_FETCH_PATH = "../04_CONTENT/chapters/pilot_ch1_police_chief.json";
 
 const els = {
   chapterTitle: document.getElementById("chapter-title"),

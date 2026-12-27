@@ -87,6 +87,12 @@
         }
       }
     },
+    "collapse_endings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/collapse_ending"
+      }
+    },
     "cards": {
       "type": "array",
       "minItems": 1,
@@ -96,6 +102,23 @@
     }
   },
   "$defs": {
+    "collapse_ending": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["resource", "op", "value", "ending_card_id"],
+      "properties": {
+        "resource": {
+          "type": "string",
+          "enum": ["funds", "exposure", "trust", "morale"]
+        },
+        "op": {
+          "type": "string",
+          "enum": ["<=", ">="]
+        },
+        "value": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "ending_card_id": { "type": "string", "minLength": 1 }
+      }
+    },
     "resource_bounds": {
       "type": "object",
       "additionalProperties": false,

@@ -5,6 +5,7 @@ export const RESOURCE_KEYS = ["funds", "exposure", "trust", "morale"];
 export const VALID_VOICES = new Set(["CAUSE", "CONSCIENCE", "SUSPICION", "SURVIVAL"]);
 export const VALID_TIME_SLOTS = new Set(["AM", "PM", "NIGHT"]);
 export const VALID_KINDS = new Set(["event", "dilemma", "ending"]);
+export const VALID_COLLAPSE_OPS = new Set(["<=", ">="]);
 
 function clampResource(value) {
   return Math.max(0, Math.min(100, value));
@@ -55,11 +56,36 @@ export function createInitialState(chapter) {
     resources[key] = clampResource(val);
   }
 
+  const collapseEndings = [];
+  if (chapter.collapse_endings !== undefined) {
+    if (!Array.isArray(chapter.collapse_endings)) {
+      throw new Error("collapse_endings must be an array.");
+    }
+    for (const rule of chapter.collapse_endings) {
+      if (!rule || typeof rule !== "object") {
+        throw new Error("Each collapse_endings rule must be an object.");
+      }
+      if (!RESOURCE_KEYS.includes(rule.resource)) {
+        throw new Error(`Invalid resource in collapse_endings: '${rule.resource}'`);
+      }
+      if (!VALID_COLLAPSE_OPS.has(rule.op)) {
+        throw new Error(`Invalid op in collapse_endings: '${rule.op}'`);
+      }
+      assertStrictInt(rule.value, `collapse_endings.${rule.resource}`);
+      const target = cardMap.get(rule.ending_card_id);
+      if (!target || target.kind !== "ending") {
+        throw new Error(`Invalid ending_card_id in collapse_endings: '${rule.ending_card_id}'`);
+      }
+      collapseEndings.push(rule);
+    }
+  }
+
   const startCard = cardMap.get(chapter.start_card_id);
   return {
     chapterId: chapter.chapter_id,
     chapterTitle: chapter.title,
     uiLabels: chapter.ui_labels || {},
+    collapseEndings,
     cardMap,
     currentCardId: startCard.id,
     day: startCard.day,
@@ -206,7 +232,18 @@ export function applyChoice(state, choiceId) {
     }
   }
 
-  const nextCard = state.cardMap.get(effects.next_card_id);
+  let nextCard = state.cardMap.get(effects.next_card_id);
+  let collapsedBy = null;
+  for (const rule of state.collapseEndings) {
+    const val = nextResources[rule.resource];
+    const hit = rule.op === "<=" ? val <= rule.value : val >= rule.value;
+    if (hit) {
+      nextCard = state.cardMap.get(rule.ending_card_id);
+      collapsedBy = rule;
+      break;
+    }
+  }
+
   const nextState = {
     ...state,
     currentCardId: nextCard.id,
@@ -222,5 +259,6 @@ export function applyChoice(state, choiceId) {
     deltas,
     aftermath: choice.aftermath || null,
     nextCardId: nextCard.id,
+    collapsedBy,
   };
 }

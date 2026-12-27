@@ -2,6 +2,988 @@
 globalThis.__CONTENT_BUNDLE__ = {
   "schema_version": "1.0",
   "chapters": {
+    "pilot_ch1_police_chief": {
+      "schema_version": "1.0",
+      "chapter_id": "pilot_ch1_police_chief",
+      "title": "백령부 72시간 — 경무서장 야간 순시",
+      "start_card_id": "D1_01",
+      "initial_resources": {
+        "funds": 50,
+        "exposure": 20,
+        "trust": 55,
+        "morale": 50
+      },
+      "ui_labels": {
+        "resources": {
+          "funds": "자금·물자",
+          "exposure": "노출도",
+          "trust": "신뢰",
+          "morale": "민심"
+        },
+        "voices": {
+          "CAUSE": "대의",
+          "CONSCIENCE": "양심",
+          "SUSPICION": "의심",
+          "SURVIVAL": "생존"
+        },
+        "speakers": {
+          "PROTAGONIST": "조직 책임자",
+          "AGENT_FIELD": "한도윤 (실무 요원)",
+          "AGENT_LIAISON": "윤서하 (내부 연결자)",
+          "CIVILIAN_CONTACT": "박덕삼 (민간 접선원)",
+          "DOCUMENT": "암호 전보·문서",
+          "NARRATOR": "상황 기록"
+        },
+        "time_slots": {
+          "AM": "오전",
+          "PM": "오후",
+          "NIGHT": "심야"
+        }
+      },
+      "collapse_endings": [
+        {
+          "resource": "exposure",
+          "op": ">=",
+          "value": 100,
+          "ending_card_id": "END_RAID"
+        },
+        {
+          "resource": "funds",
+          "op": "<=",
+          "value": 0,
+          "ending_card_id": "END_RAID"
+        },
+        {
+          "resource": "trust",
+          "op": "<=",
+          "value": 0,
+          "ending_card_id": "END_RAID"
+        }
+      ],
+      "cards": [
+        {
+          "id": "D1_01",
+          "day": 1,
+          "time_slot": "AM",
+          "kind": "event",
+          "speaker": "DOCUMENT",
+          "title": "전보 — 계엄 72시간 전",
+          "body": [
+            "새벽에 철도창고 거점이 털렸습니다. 남은 사람은 넷, 남은 시간은 사흘입니다.",
+            "해독된 전보는 짧습니다. '계엄령 집행 책임자 백령부 경무서장, 사흘 뒤 저녁 구시가지 순시.'",
+            "그가 서명하면 백령부의 모든 지하 연락망이 끊깁니다. 책상 위 만년필이 차갑습니다."
+          ],
+          "voices": [
+            {
+              "voice": "CAUSE",
+              "text": "계엄이 떨어지면 거점도 명분도 끝입니다. 사흘 안에 서장의 숨통을 끊는 것이 유일한 변수입니다."
+            },
+            {
+              "voice": "SURVIVAL",
+              "text": "이미 한 곳이 털렸습니다. 포위망이 좁혀드는 판에 정면으로 들이받는 계산은 너무 비쌉니다."
+            }
+          ],
+          "choices": [
+            {
+              "id": "d1_01_accept",
+              "label": "전보를 소각하고 사흘 작전 개시에 서명한다",
+              "effects": {
+                "exposure": 5,
+                "next_card_id": "D1_02"
+              },
+              "aftermath": "잿더미가 된 전보를 재떨이에 눌렀습니다. 손끝의 냉기가 좀처럼 가시지 않습니다."
+            }
+          ]
+        },
+        {
+          "id": "D1_02",
+          "day": 1,
+          "time_slot": "AM",
+          "kind": "event",
+          "speaker": "AGENT_FIELD",
+          "title": "철도창고의 순찰 일지",
+          "body": [
+            "한도윤이 낡은 회중시계 뚜껑을 한 번 열었다 닫으며 보고합니다.",
+            "어젯밤 피습당한 창고 바닥에 경무서장 순시 동선이 적힌 순찰 일지가 남아 있다고 합니다.",
+            "헌병 초소가 골목 입구까지 내려왔지만, 지금 들어가면 꺼내 올 수는 있습니다."
+          ],
+          "voices": [
+            {
+              "voice": "CAUSE",
+              "text": "정확한 동선 없이 거사는 도박입니다. 위험을 감수하고서라도 일지를 회수하십시오."
+            },
+            {
+              "voice": "CONSCIENCE",
+              "text": "도윤은 지난번 검거 이후 밤 검문 소리만 들어도 숨이 가빠집니다. 그 사람만 또 밀어 넣으시렵니까."
+            },
+            {
+              "voice": "SUSPICION",
+              "text": "헌병이 창고를 털고도 일지만 남겨뒀을까요. 미끼일 가능성을 계산에서 빼지 마시오."
+            }
+          ],
+          "choices": [
+            {
+              "id": "d1_02_retrieve",
+              "label": "한도윤을 보내 순찰 일지를 회수한다",
+              "effects": {
+                "exposure": 15,
+                "trust": 5,
+                "set_flags": [
+                  "has_route"
+                ],
+                "next_card_id": "D1_03"
+              },
+              "aftermath": "한도윤이 젖은 외투 품에서 피 묻은 일지를 꺼내 놓았습니다. 골목 끝 호루라기 소리가 한층 가까워졌습니다."
+            },
+            {
+              "id": "d1_02_burn",
+              "label": "도청·함정 위험이 크다. 창고를 포기하고 흔적만 지운다",
+              "effects": {
+                "exposure": -5,
+                "trust": -5,
+                "next_card_id": "D1_03"
+              },
+              "aftermath": "한도윤은 말없이 시계를 주머니에 넣었습니다. 안전을 택한 대신 순시 동선은 아직 안개 속입니다."
+            }
+          ]
+        },
+        {
+          "id": "D1_03",
+          "day": 1,
+          "time_slot": "PM",
+          "kind": "event",
+          "speaker": "CIVILIAN_CONTACT",
+          "title": "보리차와 포상금 벽보",
+          "body": [
+            "약방 주인 박덕삼이 헛기침을 두 번 하고 보리차 주전자를 내려놓습니다.",
+            "가게 앞 전봇대에 밀고 포상금 벽보가 붙었고, 고등계 순사 둘이 아침부터 골목을 맴돕니다.",
+            "다만 서장 행차에 납품할 식자재 상인 명단이 자기 손에 들어왔다고, 목소리를 낮춥니다."
+          ],
+          "voices": [
+            {
+              "voice": "SURVIVAL",
+              "text": "순사 입을 돈으로 막고 상인들 눈을 돌리십시오. 공짜 호의는 검문 한 번이면 무너집니다."
+            },
+            {
+              "voice": "CONSCIENCE",
+              "text": "박 영감은 돈 때문에 문을 열어준 게 아닙니다. 돈봉투를 내미는 순간 그 사람도 매수된 공범이 됩니다."
+            },
+            {
+              "voice": "SUSPICION",
+              "text": "순사가 가게 앞을 지키는데 납품 명단까지 손에 들어왔소? 우연치고는 지나치게 깔끔합니다."
+            }
+          ],
+          "choices": [
+            {
+              "id": "d1_03_pay",
+              "label": "자금을 풀어 순사 접대와 상인 입막음에 쓰고 명단을 받는다",
+              "effects": {
+                "funds": -15,
+                "exposure": -5,
+                "morale": -5,
+                "set_flags": [
+                  "paid_silence"
+                ],
+                "next_card_id": "D1_04"
+              },
+              "aftermath": "박덕삼은 봉투를 보며 잠깐 표정이 굳었다가 서랍에 밀어 넣었습니다. 골목 순찰이 한동안 뜸해집니다."
+            },
+            {
+              "id": "d1_03_trust",
+              "label": "자금을 아끼고 박덕삼의 신의에 기대 명단만 받아 둔다",
+              "effects": {
+                "exposure": 10,
+                "morale": 10,
+                "next_card_id": "D1_04"
+              },
+              "aftermath": "박덕삼이 보리차를 한 모금 마시며 고개를 끄덕였습니다. 대신 가게 앞 순사의 시선이 더 집요해졌습니다."
+            }
+          ]
+        },
+        {
+          "id": "D1_04",
+          "day": 1,
+          "time_slot": "PM",
+          "kind": "dilemma",
+          "speaker": "AGENT_LIAISON",
+          "title": "핵심 딜레마 1 — 윤서하의 밀서와 침투 암호",
+          "body": [
+            "윤서하가 창백한 얼굴로 봉인된 밀서를 책상 위에 내려놓습니다.",
+            "총독부 병원에 있던 병든 남동생이 경무서장 직할 유치장으로 끌려갔습니다.",
+            "고등계는 내일 정오까지 거점 침투 암호와 연락 명단을 넘기지 않으면 동생을 심문실로 보낸답니다."
+          ],
+          "voices": [
+            {
+              "voice": "CAUSE",
+              "text": "한 사람의 가족을 구하자고 전체 연락망을 여는 건 자살입니다. 지금 즉시 서하를 격리하십시오."
+            },
+            {
+              "voice": "CONSCIENCE",
+              "text": "서하는 이 거점을 가장 오래 지킨 동지입니다. 동생 이름까지 아는데 모른 척하고 서명할 수 있습니까."
+            },
+            {
+              "voice": "SUSPICION",
+              "text": "가짜 암호를 흘려 역추적할 수도 있소. 물론 들키면 서하도, 우리도 오늘 밤을 못 넘깁니다."
+            },
+            {
+              "voice": "SURVIVAL",
+              "text": "구출에 돈을 쏟아부으면 사흘을 버틸 물자가 바닥납니다. 감정에 서명하면 내일 다 같이 잡힙니다."
+            }
+          ],
+          "choices": [
+            {
+              "id": "d1_04_save",
+              "label": "기존 암호를 폐기하고 자금을 털어 남동생 빼돌리기에 서명한다",
+              "effects": {
+                "funds": -20,
+                "exposure": 15,
+                "trust": 15,
+                "morale": 5,
+                "set_flags": [
+                  "seoha_saved"
+                ],
+                "next_card_id": "D1_05"
+              },
+              "aftermath": "윤서하의 손이 미세하게 떨렸습니다. 간수를 매수해 동생을 빼냈지만 경무서장의 경계가 한 단계 올라갔습니다."
+            },
+            {
+              "id": "d1_04_isolate",
+              "label": "윤서하를 거점에서 격리하고 대체 연락망으로 즉시 전환한다",
+              "effects": {
+                "exposure": -10,
+                "trust": -20,
+                "set_flags": [
+                  "seoha_isolated"
+                ],
+                "next_card_id": "D1_05"
+              },
+              "aftermath": "윤서하는 아무 말 없이 열쇠를 책상에 내려놓았습니다. 거점은 조용해졌지만 조직원들의 눈빛이 싸늘해집니다."
+            },
+            {
+              "id": "d1_04_bait",
+              "label": "가짜 암호를 넘겨 고등계 수사선의 빈틈을 역추적한다",
+              "effects": {
+                "funds": -5,
+                "exposure": 10,
+                "trust": -5,
+                "set_flags": [
+                  "bait_trap"
+                ],
+                "next_card_id": "D1_05"
+              },
+              "aftermath": "윤서하가 이를 악물고 위조 암호표를 품에 넣었습니다. 위험한 미끼가 서장 직할 수사선으로 흘러 들어갔습니다."
+            }
+          ]
+        },
+        {
+          "id": "D1_05",
+          "day": 1,
+          "time_slot": "NIGHT",
+          "kind": "event",
+          "speaker": "PROTAGONIST",
+          "title": "첫날 밤의 책상",
+          "body": [
+            "통금 사이렌이 울린 뒤, 수첩 귀퉁이에 적었던 이름들을 촛불에 태웁니다.",
+            "낮에 내린 서명의 무게가 재 냄새와 함께 방 안에 고여 있습니다.",
+            "남은 시간은 마흔여덟 시간. 아직 방아쇠는 누구의 손에도 들리지 않았습니다."
+          ],
+          "voices": [
+            {
+              "voice": "CAUSE",
+              "text": "순찰 일지를 확보했으니 내일 밤까지는 거사 수단을 확정해야 합니다.",
+              "show_if": {
+                "require_flags": [
+                  "has_route"
+                ]
+              }
+            },
+            {
+              "voice": "CONSCIENCE",
+              "text": "서하의 동생은 살렸지만, 그 빈자리를 메우느라 내일은 더 거친 선택을 하게 될 겁니다.",
+              "show_if": {
+                "require_flags": [
+                  "seoha_saved"
+                ]
+              }
+            },
+            {
+              "voice": "SUSPICION",
+              "text": "서하를 격리한 건 옳았소. 다만 한도윤이 복도 끝에서 서하의 방문을 오래 바라보던 걸 잊지 마시오.",
+              "show_if": {
+                "require_flags": [
+                  "seoha_isolated"
+                ]
+              }
+            },
+            {
+              "voice": "SURVIVAL",
+              "text": "가짜 암호가 통할지 역풍이 불지는 내일 아침에 갈립니다. 문빗장을 한 번 더 확인합시다.",
+              "show_if": {
+                "require_flags": [
+                  "bait_trap"
+                ]
+              }
+            }
+          ],
+          "choices": [
+            {
+              "id": "d1_05_sleep",
+              "label": "등불을 끄고 야간 전보를 기다린다",
+              "effects": {
+                "next_card_id": "D1_06"
+              }
+            }
+          ]
+        },
+        {
+          "id": "D1_06",
+          "day": 1,
+          "time_slot": "NIGHT",
+          "kind": "event",
+          "speaker": "DOCUMENT",
+          "title": "심야 전보 — 경호 강화",
+          "body": [
+            "자정을 넘겨 들어온 짧은 쪽지에는 붉은 줄이 그어져 있습니다.",
+            "'백령부 경무서장, 순시 경호 병력 증원 명령을 하루 앞당김. 구시가지 검문소 두 곳 추가.'",
+            "시간이 우리 편이 아니라는 사실이 종이 한 장으로 확인됩니다."
+          ],
+          "voices": [
+            {
+              "voice": "CAUSE",
+              "text": "경호가 두꺼워질수록 어설픈 계획은 실패합니다. 내일 안에 수단을 못 박아야 합니다."
+            },
+            {
+              "voice": "SURVIVAL",
+              "text": "검문소가 둘 더 늘었다는 건, 실패했을 때 빠져나갈 골목이 둘 줄었다는 뜻입니다."
+            }
+          ],
+          "choices": [
+            {
+              "id": "d1_06_next",
+              "label": "둘째 날 아침 보고를 받는다",
+              "effects": {
+                "exposure": 5,
+                "next_card_id": "D2_01"
+              }
+            }
+          ]
+        },
+        {
+          "id": "D2_01",
+          "day": 2,
+          "time_slot": "AM",
+          "kind": "event",
+          "speaker": "AGENT_FIELD",
+          "title": "내부 밀고자의 그림자",
+          "body": [
+            "한도윤이 아침 일찍 문을 두드립니다. 어젯밤 검문 위치가 우리 예비 연락로와 정확히 겹쳤습니다.",
+            "누군가 안에서 시간을 흘렸거나, 바깥 접선처에서 말이 샜다는 뜻입니다.",
+            "거점 안의 공기가 칼날처럼 서 있습니다."
+          ],
+          "voices": [
+            {
+              "voice": "SUSPICION",
+              "text": "약방 주인 박덕삼이 어제 순사와 대화를 나눴소. 동네 사람이라고 예외를 두면 전멸합니다."
+            },
+            {
+              "voice": "CONSCIENCE",
+              "text": "서하를 격리한 직후에 이런 소문까지 돌면, 남은 사람들마저 서로를 적으로 보게 됩니다.",
+              "show_if": {
+                "require_flags": [
+                  "seoha_isolated"
+                ]
+              }
+            },
+            {
+              "voice": "CAUSE",
+              "text": "어제 확보한 순찰 일지와 대조하면 유출 경로는 좁혀집니다. 감정은 뒤로 미루십시오.",
+              "show_if": {
+                "require_flags": [
+                  "has_route"
+                ]
+              }
+            },
+            {
+              "voice": "SURVIVAL",
+              "text": "어제 뿌린 가짜 암호 때문에 헌병이 움직였을 수도 있습니다. 섣불리 내부를 들쑤시지 마십시오.",
+              "show_if": {
+                "require_flags": [
+                  "bait_trap"
+                ]
+              }
+            },
+            {
+              "voice": "CONSCIENCE",
+              "text": "서하가 돌아온 지금, 근거 없는 색출은 우리가 지킨 신뢰를 스스로 깨는 일입니다.",
+              "show_if": {
+                "require_flags": [
+                  "seoha_saved"
+                ]
+              }
+            }
+          ],
+          "choices": [
+            {
+              "id": "d2_01_audit",
+              "label": "거점 내부와 접선원을 전면 심문해 의심 고리를 차단한다",
+              "effects": {
+                "exposure": -10,
+                "trust": -15,
+                "morale": -5,
+                "next_card_id": "D2_02"
+              },
+              "aftermath": "심문 끝에 확실한 밀정은 나오지 않았습니다. 경계는 단단해졌지만 누구도 눈을 마주치지 않습니다."
+            },
+            {
+              "id": "d2_01_reroute",
+              "label": "색출 대신 자금을 들여 예비 연락로와 암호만 조용히 갈아엎는다",
+              "effects": {
+                "funds": -10,
+                "exposure": 5,
+                "trust": 10,
+                "next_card_id": "D2_02"
+              },
+              "aftermath": "한도윤이 안도한 기색으로 고개를 숙였습니다. 대신 비상 자금이 눈에 띄게 줄었습니다."
+            }
+          ]
+        },
+        {
+          "id": "D2_02",
+          "day": 2,
+          "time_slot": "PM",
+          "kind": "event",
+          "speaker": "CIVILIAN_CONTACT",
+          "title": "약방 앞의 헌병 진압",
+          "body": [
+            "오후 두 시, 약방 앞에서 고함 소리와 유리 깨지는 소리가 들려옵니다.",
+            "헌병대가 불심검문을 빌미로 박덕삼의 가게와 옆집 상인들을 길바닥에 꿇렸습니다.",
+            "뒷문으로 기어들어온 박덕삼이 피 묻은 손으로 외칩니다. '어르신, 골목 사람들이 다 끌려갑니다.'"
+          ],
+          "voices": [
+            {
+              "voice": "CONSCIENCE",
+              "text": "저 사람들은 우리 때문에 두들겨 맞고 있습니다. 여기서 문을 잠그면 백령부에 남을 명분이 없습니다."
+            },
+            {
+              "voice": "SURVIVAL",
+              "text": "지금 개입하면 우리 위치가 그대로 드러납니다. 문을 닫고 숨을 죽이는 게 책임을 다하는 겁니다."
+            },
+            {
+              "voice": "SUSPICION",
+              "text": "어제 돈을 쥐여줬는데도 헌병이 들이닥쳤소. 판이 이미 새고 있다는 증거입니다.",
+              "show_if": {
+                "require_flags": [
+                  "paid_silence"
+                ]
+              }
+            }
+          ],
+          "choices": [
+            {
+              "id": "d2_02_protect",
+              "label": "자금과 위조 서류를 풀어 박덕삼과 골목 주민을 빼낸다",
+              "effects": {
+                "funds": -15,
+                "exposure": 15,
+                "morale": 15,
+                "set_flags": [
+                  "protected_shop"
+                ],
+                "next_card_id": "D2_03"
+              },
+              "aftermath": "박덕삼이 쉰 목소리로 고개를 숙였습니다. 골목의 침묵은 지켰지만 헌병대의 시선이 이 구역에 고정됐습니다."
+            },
+            {
+              "id": "d2_02_cut",
+              "label": "거점 노출이 우선이다. 개입을 금지하고 박덕삼과의 선을 끊는다",
+              "effects": {
+                "exposure": -10,
+                "morale": -20,
+                "trust": -5,
+                "next_card_id": "D2_03"
+              },
+              "aftermath": "뒷문 빗장이 걸렸습니다. 문 너머에서 박덕삼이 헛기침을 삼키는 소리가 오래도록 들렸습니다."
+            }
+          ]
+        },
+        {
+          "id": "D2_03",
+          "day": 2,
+          "time_slot": "PM",
+          "kind": "event",
+          "speaker": "DOCUMENT",
+          "title": "거사 장비와 자금 압박",
+          "body": [
+            "부두 밀수상에게서 마지막 통보가 왔습니다.",
+            "정밀 권총과 신형 뇌관을 넘기는 대신 남은 자금의 상당 부분과 즉시 인수를 요구합니다.",
+            "거절하면 녹슨 구식 장비와 사제 화약만으로 내일 저녁 순시 행렬 앞에 서야 합니다."
+          ],
+          "voices": [
+            {
+              "voice": "CAUSE",
+              "text": "불발탄 한 발로 사흘의 희생이 물거품이 됩니다. 무리해서라도 확실한 장비를 확보하십시오."
+            },
+            {
+              "voice": "SURVIVAL",
+              "text": "부두 거래는 노출 위험이 가장 높습니다. 자금까지 바닥나면 내일 탈출할 차표 한 장 못 삽니다."
+            }
+          ],
+          "choices": [
+            {
+              "id": "d2_03_smuggle",
+              "label": "무리한 조건을 받아들여 부두 밀수 장비를 인수한다",
+              "effects": {
+                "funds": -15,
+                "exposure": 15,
+                "trust": 10,
+                "next_card_id": "D2_04"
+              },
+              "aftermath": "기름종이에 싼 신형 장비가 책상 아래 놓였습니다. 대신 금고 바닥이 드러나고 부두 쪽 순찰이 늘었습니다."
+            },
+            {
+              "id": "d2_03_old_gear",
+              "label": "자금과 노출을 아끼고 구식 장비를 손질해 버틴다",
+              "effects": {
+                "funds": 5,
+                "exposure": -5,
+                "trust": -5,
+                "next_card_id": "D2_04"
+              },
+              "aftermath": "낡은 공이를 닦는 쇳소리가 방에 울립니다. 돈은 남았지만 내일 현장에 나갈 사람의 어깨가 무거워졌습니다."
+            }
+          ]
+        },
+        {
+          "id": "D2_04",
+          "day": 2,
+          "time_slot": "NIGHT",
+          "kind": "dilemma",
+          "speaker": "PROTAGONIST",
+          "title": "핵심 딜레마 2 — 암살 수단 서명",
+          "body": [
+            "둘째 날 심야. 백령부 지도 위에 경무서장의 내일 저녁 순시 경로가 그어져 있습니다.",
+            "세 장의 작전 명령서가 책상 위에 나란히 놓입니다. 어느 쪽에 서명하든 온전한 귀환은 없습니다.",
+            "지금 내리는 서명이 내일 저녁 백령부의 모습을 결정합니다."
+          ],
+          "voices": [
+            {
+              "voice": "CAUSE",
+              "text": "행렬 폭파가 성공률은 가장 높습니다. 서장을 확실히 제거하는 것이 계엄을 막는 최우선 과제입니다."
+            },
+            {
+              "voice": "CONSCIENCE",
+              "text": "폭파 지점은 박 영감네 골목 바로 앞입니다. 민간인이 쓰러지면 우리는 제국과 다를 게 뭡니까. 그렇다고 도윤 혼자 사지로 보내시렵니까."
+            },
+            {
+              "voice": "SURVIVAL",
+              "text": "이번 거사를 접고 사람과 명부를 빼내십시오. 살아남아야 다음 기회가 있습니다."
+            },
+            {
+              "voice": "SUSPICION",
+              "text": "철회한다고 헌병이 봐주지 않소. 내일 계엄이 떨어지면 도망칠 기차표부터 막힐 겁니다."
+            }
+          ],
+          "choices": [
+            {
+              "id": "d2_04_solo",
+              "label": "한도윤 단독 근접 저격 — 민간 피해를 막고 한 사람이 모든 위험을 진다",
+              "effects": {
+                "exposure": 10,
+                "trust": 5,
+                "morale": 10,
+                "set_flags": [
+                  "method_solo"
+                ],
+                "next_card_id": "D2_05"
+              },
+              "aftermath": "서명을 마친 순간 손끝이 얼어붙었습니다. 한도윤은 말없이 명령서를 접어 안주머니에 넣었습니다."
+            },
+            {
+              "id": "d2_04_blast",
+              "label": "서장 순시 행렬 폭파 — 성공을 최우선으로 삼고 골목의 피해를 감수한다",
+              "effects": {
+                "funds": -5,
+                "exposure": 15,
+                "trust": -10,
+                "morale": -25,
+                "set_flags": [
+                  "method_blast"
+                ],
+                "next_card_id": "D2_05"
+              },
+              "aftermath": "폭파 지점에 붉은 점을 찍었습니다. 방 안 누구도 내일 저녁 그 골목에 누가 서 있을지 묻지 못했습니다."
+            },
+            {
+              "id": "d2_04_abort",
+              "label": "이번 거사 철회 — 서장을 살려 두는 대신 사람과 기록을 빼내 다음을 기약한다",
+              "effects": {
+                "exposure": -15,
+                "trust": 5,
+                "morale": -15,
+                "set_flags": [
+                  "method_abort"
+                ],
+                "next_card_id": "D2_05"
+              },
+              "aftermath": "작전 명령서를 찢고 철수 명부를 펼쳤습니다. 패배의 냄새가 짙지만 아직 숨 쉬는 사람이 남았습니다."
+            }
+          ]
+        },
+        {
+          "id": "D2_05",
+          "day": 2,
+          "time_slot": "NIGHT",
+          "kind": "event",
+          "speaker": "AGENT_FIELD",
+          "title": "거사 전야의 파장",
+          "body": [
+            "새벽 두 시, 등잔 심지가 타들어 갑니다. 각자 내일 쓸 물건을 조용히 챙기고 있습니다.",
+            "한도윤이 회중시계를 책상 모서리에 올려놓으며 묻습니다. '내일 저녁 이후에 제 이름도 수첩에서 태우실 겁니까.'",
+            "대답 대신 방 안의 침묵만 길어집니다."
+          ],
+          "voices": [
+            {
+              "voice": "CONSCIENCE",
+              "text": "도윤은 돌아오지 못할 걸 알고 있습니다. 그런데도 당신의 서명을 믿고 문밖으로 나가려 합니다.",
+              "show_if": {
+                "require_flags": [
+                  "method_solo"
+                ]
+              }
+            },
+            {
+              "voice": "CAUSE",
+              "text": "폭파 준비는 끝났습니다. 내일 저녁 화염이 오르면 백령부의 계엄 지휘부는 마비됩니다.",
+              "show_if": {
+                "require_flags": [
+                  "method_blast"
+                ]
+              }
+            },
+            {
+              "voice": "SURVIVAL",
+              "text": "철수 열차표를 확보했습니다. 비겁하다는 욕은 살아남은 뒤에 들어도 늦지 않습니다.",
+              "show_if": {
+                "require_flags": [
+                  "method_abort"
+                ]
+              }
+            },
+            {
+              "voice": "CONSCIENCE",
+              "text": "낮에 지켜낸 박 영감네 골목 사람들이 밤새 우리 쪽 창문을 향해 불을 꺼 두고 있습니다.",
+              "show_if": {
+                "require_flags": [
+                  "protected_shop"
+                ]
+              }
+            },
+            {
+              "voice": "SUSPICION",
+              "text": "서하가 없는 밤은 조용하지만, 내일 연락이 엇갈렸을 때 메워 줄 사람이 없소.",
+              "show_if": {
+                "require_flags": [
+                  "seoha_isolated"
+                ]
+              }
+            },
+            {
+              "voice": "CAUSE",
+              "text": "서하가 새벽까지 가짜 통행증을 찍어냈습니다. 동생을 구한 대가가 오늘 밤에 돌아옵니다.",
+              "show_if": {
+                "require_flags": [
+                  "seoha_saved"
+                ]
+              }
+            },
+            {
+              "voice": "SUSPICION",
+              "text": "가짜 암호에 걸려든 고등계 병력이 북쪽 역으로 쏠렸소. 남쪽 순시로에 짧은 틈이 열렸습니다.",
+              "show_if": {
+                "require_flags": [
+                  "bait_trap"
+                ]
+              }
+            }
+          ],
+          "choices": [
+            {
+              "id": "d2_05_dawn",
+              "label": "셋째 날 아침을 맞는다",
+              "effects": {
+                "next_card_id": "D3_01"
+              }
+            }
+          ]
+        },
+        {
+          "id": "D3_01",
+          "day": 3,
+          "time_slot": "AM",
+          "kind": "event",
+          "speaker": "DOCUMENT",
+          "title": "계엄 6시간 전 — 최종 점검",
+          "body": [
+            "셋째 날 오전. 백령부 시내 전신주가 통제되고 주요 교차로마다 바리케이드가 세워졌습니다.",
+            "경무서장의 검은 승용차가 오후 다섯 시 정각에 구시가지 중앙로를 통과한다는 마지막 확인이 들어옵니다.",
+            "남은 자금, 노출도, 조직의 결속, 그리고 골목의 시선. 모든 수치가 마지막 문턱에 섰습니다."
+          ],
+          "voices": [
+            {
+              "voice": "CAUSE",
+              "text": "첫날 확보한 순찰 일지대로라면 교차로 정지 시간은 정확히 사십 초입니다.",
+              "show_if": {
+                "require_flags": [
+                  "has_route"
+                ]
+              }
+            },
+            {
+              "voice": "SURVIVAL",
+              "text": "포위망이 목 끝까지 차올랐습니다. 여기서 한 발만 삐끗하면 신호를 보내기도 전에 문이 부서집니다.",
+              "show_if": {
+                "min_resources": {
+                  "exposure": 75
+                }
+              }
+            },
+            {
+              "voice": "SUSPICION",
+              "text": "골목 끝 전봇대 아래 서 있는 사내가 두 시간째 자리를 안 옮기고 있소. 서두르십시오."
+            }
+          ],
+          "choices": [
+            {
+              "id": "d3_01_steady",
+              "label": "비상금을 풀어 마지막 검문 우회로를 확보한다",
+              "effects": {
+                "funds": -5,
+                "exposure": -5,
+                "next_card_id": "D3_02"
+              },
+              "aftermath": "마지막 지폐를 전령 손에 쥐여 보냈습니다. 시계 초침이 다섯 시를 향해 기어갑니다."
+            },
+            {
+              "id": "d3_01_hold_funds",
+              "label": "자금을 남기고 현재 배치 그대로 최종 신호를 준비한다",
+              "effects": {
+                "exposure": 5,
+                "next_card_id": "D3_02"
+              },
+              "aftermath": "창밖 헌병의 군화 소리가 가까워집니다. 더는 고칠 시간이 없습니다."
+            }
+          ]
+        },
+        {
+          "id": "D3_02",
+          "day": 3,
+          "time_slot": "PM",
+          "kind": "event",
+          "speaker": "PROTAGONIST",
+          "title": "최종 서명 — 실행 신호",
+          "body": [
+            "오후 네 시 오십 분. 전령이 문 앞에 서서 마지막 서명을 기다립니다.",
+            "당신은 총을 들지 않았지만, 이 잉크 한 방울이 백령부의 저녁을 가릅니다.",
+            "사흘 동안 쌓아 올린 선택과 대가가 지금 이 책상 위로 돌아옵니다."
+          ],
+          "voices": [
+            {
+              "voice": "CAUSE",
+              "text": "서명하십시오. 사흘을 버텨 여기까지 왔습니다."
+            },
+            {
+              "voice": "CONSCIENCE",
+              "text": "잉크가 마르기 전에, 오늘 밤 사라질 얼굴들을 한 번만 더 떠올려 보십시오."
+            }
+          ],
+          "choices": [
+            {
+              "id": "d3_02_spark",
+              "label": "단독 암살 신호 서명 — 골목은 건드리지 않는다",
+              "require": {
+                "require_flags": [
+                  "method_solo"
+                ],
+                "min_resources": {
+                  "morale": 40,
+                  "trust": 35
+                }
+              },
+              "effects": {
+                "next_card_id": "END_STRIKE_SPARK"
+              },
+              "aftermath": "신호가 나갔습니다. 십 분 뒤, 구시가지 중앙로에서 단 두 발의 총성이 울렸습니다."
+            },
+            {
+              "id": "d3_02_solo_ash_morale",
+              "label": "단독 암살 강행 — 식어버린 민심 사이로 신호를 보낸다",
+              "require": {
+                "require_flags": [
+                  "method_solo"
+                ],
+                "max_resources": {
+                  "morale": 39
+                }
+              },
+              "effects": {
+                "next_card_id": "END_STRIKE_ASH"
+              },
+              "aftermath": "신호가 나갔습니다. 총성 직후 골목 문들이 일제히 닫히며 퇴로가 끊겼습니다."
+            },
+            {
+              "id": "d3_02_solo_ash_trust",
+              "label": "단독 암살 강행 — 균열 난 조직 위에 마지막 명령을 내린다",
+              "require": {
+                "require_flags": [
+                  "method_solo"
+                ],
+                "min_resources": {
+                  "morale": 40
+                },
+                "max_resources": {
+                  "trust": 34
+                }
+              },
+              "effects": {
+                "next_card_id": "END_STRIKE_ASH"
+              },
+              "aftermath": "신호가 나갔지만 지원 연락이 엇갈렸습니다. 총성 뒤에 짙은 연기가 번집니다."
+            },
+            {
+              "id": "d3_02_blast_ash",
+              "label": "순시 행렬 폭파 신호 서명 — 골목의 대가를 치른다",
+              "require": {
+                "require_flags": [
+                  "method_blast"
+                ]
+              },
+              "effects": {
+                "next_card_id": "END_STRIKE_ASH"
+              },
+              "aftermath": "폭음이 유리창을 흔들었습니다. 경무서장의 차와 함께 약방 간판이 화염 속으로 무너졌습니다."
+            },
+            {
+              "id": "d3_02_abort",
+              "label": "거사 철회·탈출 신호 서명 — 사람과 명부를 넘긴다",
+              "require": {
+                "require_flags": [
+                  "method_abort"
+                ]
+              },
+              "effects": {
+                "next_card_id": "END_ABORT"
+              },
+              "aftermath": "철수 신호가 울렸습니다. 계엄 사이렌이 도시를 덮기 직전, 막차 기적 소리가 들려옵니다."
+            }
+          ]
+        },
+        {
+          "id": "END_STRIKE_SPARK",
+          "day": 3,
+          "time_slot": "NIGHT",
+          "kind": "ending",
+          "speaker": "PROTAGONIST",
+          "title": "엔딩 — 불씨 (성공)",
+          "body": [
+            "백령부 경무서장이 교차로에서 쓰러졌고, 계엄령 집행은 무기한 연기됐습니다.",
+            "민간인 피해는 없었습니다. 책상 위에는 한도윤이 남겨 둔 닳은 회중시계만 놓여 있습니다.",
+            "어둠 속 골목 창문마다 누군가 조용히 등잔을 다시 켜고 있습니다."
+          ],
+          "voices": [
+            {
+              "voice": "CAUSE",
+              "text": "목표를 달성했습니다. 백령부의 지하 연락망은 오늘 밤을 넘겼습니다."
+            },
+            {
+              "voice": "CONSCIENCE",
+              "text": "불씨는 남았습니다. 다만 그 대가를 치른 이름 하나는 수첩에서 태우지 못할 겁니다."
+            },
+            {
+              "voice": "CONSCIENCE",
+              "text": "박덕삼의 약방 불빛도 아직 꺼지지 않았습니다.",
+              "show_if": {
+                "require_flags": [
+                  "protected_shop"
+                ]
+              }
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "END_STRIKE_ASH",
+          "day": 3,
+          "time_slot": "NIGHT",
+          "kind": "ending",
+          "speaker": "PROTAGONIST",
+          "title": "엔딩 — 잿더미 (피의 성공)",
+          "body": [
+            "경무서장은 쓰러졌지만, 뒤따른 보복 수색과 화염이 구시가지 골목을 휩쓸었습니다.",
+            "생존한 조직원들은 뿔뿔이 흩어졌고, 골목 사람들은 우리 이름을 저주하며 문을 걸어 잠갔습니다.",
+            "거사는 성공했다고 적혔지만, 내일 아침 이 도시에 우리를 숨겨 줄 집은 남지 않았습니다."
+          ],
+          "voices": [
+            {
+              "voice": "CAUSE",
+              "text": "적장은 제거했습니다. 나머지는 전쟁의 불가피한 손실입니다."
+            },
+            {
+              "voice": "CONSCIENCE",
+              "text": "잿더미 위에서 이겼다고 말하지 마십시오. 우리가 지키려던 사람들이 저 연기 속에 있습니다."
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "END_ABORT",
+          "day": 3,
+          "time_slot": "NIGHT",
+          "kind": "ending",
+          "speaker": "PROTAGONIST",
+          "title": "엔딩 — 철회와 이월 (보존)",
+          "body": [
+            "경무서장은 살아남았고, 자정을 기해 백령부 전역에 계엄령이 선포됐습니다.",
+            "방아쇠는 당기지 못했습니다. 대신 살아남은 조직원들과 암호 명부가 북행 열차에 올랐습니다.",
+            "오늘의 패배와 빚은 다음 거점, 다음 책임자의 책상 위로 그대로 이어집니다."
+          ],
+          "voices": [
+            {
+              "voice": "SURVIVAL",
+              "text": "사람과 기록이 남았습니다. 전멸보다 나은 밤입니다."
+            },
+            {
+              "voice": "CAUSE",
+              "text": "오늘 미룬 대가는 내일 두 배로 돌아올 겁니다. 잊지 마십시오."
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "END_RAID",
+          "day": 3,
+          "time_slot": "NIGHT",
+          "kind": "ending",
+          "speaker": "PROTAGONIST",
+          "title": "엔딩 — 문이 부서지는 밤 (붕괴·검거)",
+          "body": [
+            "서명의 잉크가 마르기도 전에 지하 거점의 나무문이 개머리판에 부서졌습니다.",
+            "바닥난 자금, 치솟은 노출도, 혹은 무너진 내부의 신뢰가 헌병대를 이 책상 앞까지 불러들였습니다.",
+            "타다 만 수첩 위로 군화가 밟고 지나갑니다. 백령부의 사흘은 여기서 끊겼습니다."
+          ],
+          "voices": [
+            {
+              "voice": "SUSPICION",
+              "text": "이미 어딘가에서 균열이 시작되고 있었소. 너무 늦게 깨달았습니다."
+            },
+            {
+              "voice": "SURVIVAL",
+              "text": "여기서 끝입니다. 다음 차례에 앉을 누군가에게 남길 흔적조차 타버렸습니다."
+            }
+          ],
+          "choices": []
+        }
+      ]
+    },
     "pilot_smoke_test": {
       "schema_version": "1.0",
       "chapter_id": "pilot_smoke_test",
@@ -175,5 +1157,5 @@ globalThis.__CONTENT_BUNDLE__ = {
       ]
     }
   },
-  "default_chapter_id": "pilot_smoke_test"
+  "default_chapter_id": "pilot_ch1_police_chief"
 };

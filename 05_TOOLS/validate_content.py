@@ -39,6 +39,7 @@ def load_schema_enums(schema_path: Path) -> dict[str, Any]:
     schema = json.loads(schema_path.read_text(encoding="utf-8"))
     card_props = schema["$defs"]["card"]["properties"]
     voice_props = schema["$defs"]["voice_comment"]["properties"]
+    collapse_props = schema["$defs"]["collapse_ending"]["properties"]
     return {
         "schema_version": schema["properties"]["schema_version"]["const"],
         "day_min": card_props["day"]["minimum"],
@@ -47,6 +48,7 @@ def load_schema_enums(schema_path: Path) -> dict[str, Any]:
         "kinds": set(card_props["kind"]["enum"]),
         "speakers": set(card_props["speaker"]["enum"]),
         "voices": set(voice_props["voice"]["enum"]),
+        "collapse_ops": set(collapse_props["op"]["enum"]),
         "resources": set(RESOURCE_KEYS),
     }
 
@@ -129,6 +131,7 @@ def validate_chapter(path: Path, enums: dict[str, Any]) -> tuple[dict[str, Any] 
         "start_card_id",
         "initial_resources",
         "ui_labels",
+        "collapse_endings",
         "cards",
     }
     check_unknown_keys(data, top_allowed, str(rel), errors)
@@ -304,6 +307,36 @@ def validate_chapter(path: Path, enums: dict[str, Any]) -> tuple[dict[str, Any] 
                 elif is_non_empty_str(cid):
                     transitions.append((cid, ch_id or f"#{ch_idx}", nxt))
 
+    # Validate collapse_endings (optional)
+    collapse_targets: set[str] = set()
+    if "collapse_endings" in data:
+        ce_list = data["collapse_endings"]
+        if not isinstance(ce_list, list):
+            errors.append(f"{rel}.collapse_endings: 배열이어야 합니다.")
+        else:
+            for ce_idx, rule in enumerate(ce_list):
+                rctx = f"{rel}.collapse_endings[{ce_idx}]"
+                if not isinstance(rule, dict):
+                    errors.append(f"{rctx}: 객체여야 합니다.")
+                    continue
+                check_unknown_keys(rule, {"resource", "op", "value", "ending_card_id"}, rctx, errors)
+                if rule.get("resource") not in enums["resources"]:
+                    errors.append(f"{rctx}.resource: 허용값 {sorted(enums['resources'])} 중 하나여야 합니다.")
+                if rule.get("op") not in enums["collapse_ops"]:
+                    errors.append(f"{rctx}.op: 허용값 {sorted(enums['collapse_ops'])} 중 하나여야 합니다.")
+                rval = rule.get("value")
+                if not is_strict_int(rval) or rval < 0 or rval > 100:
+                    errors.append(f"{rctx}.value: 0~100 정수여야 합니다.")
+                ecid = rule.get("ending_card_id")
+                if not is_non_empty_str(ecid):
+                    errors.append(f"{rctx}.ending_card_id: 비어 있지 않은 문자열이어야 합니다.")
+                elif ecid not in card_map:
+                    errors.append(f"{rctx}.ending_card_id: 존재하지 않는 카드 '{ecid}'")
+                elif card_map[ecid].get("kind") != "ending":
+                    errors.append(f"{rctx}.ending_card_id: '{ecid}'는 ending 카드여야 합니다.")
+                else:
+                    collapse_targets.add(ecid)
+
     # Graph integrity: broken next_card_id & reachability
     start_id = data.get("start_card_id")
     if is_non_empty_str(start_id) and start_id not in card_map:
@@ -325,6 +358,7 @@ def validate_chapter(path: Path, enums: dict[str, Any]) -> tuple[dict[str, Any] 
                 if nxt not in visited:
                     visited.add(nxt)
                     queue.append(nxt)
+        visited.update(collapse_targets)
         unreachable = sorted(set(card_map.keys()) - visited)
         if unreachable:
             errors.append(f"{rel}: 시작 카드 '{start_id}'에서 도달 불가한 카드 {unreachable}")
@@ -343,10 +377,14 @@ def validate_chapter(path: Path, enums: dict[str, Any]) -> tuple[dict[str, Any] 
 
 def write_bundle(chapters: list[dict[str, Any]], bundle_path: Path) -> None:
     bundle_path.parent.mkdir(parents=True, exist_ok=True)
+    primary = next(
+        (ch["chapter_id"] for ch in chapters if "smoke_test" not in ch["chapter_id"]),
+        chapters[0]["chapter_id"],
+    )
     payload = {
         "schema_version": "1.0",
         "chapters": {ch["chapter_id"]: ch for ch in chapters},
-        "default_chapter_id": chapters[0]["chapter_id"],
+        "default_chapter_id": primary,
     }
     serialized = json.dumps(payload, ensure_ascii=False, indent=2)
     content = (
