@@ -2,8 +2,8 @@
 > 정본은 `AGENTS.md`, `GAME_CHARTER.md`, `01_LORE_SSOT/*`를 따른다. 세션 종료 시 10줄 이내로만 갱신한다.
 
 - **Last Updated:** 2026-12-27
-- **Active Phase:** Phase 0 완료 → Phase 1 (Text Micro-Pilot) 진입 준비
-- **Completed:** Phase 0 최소 정본(`WORLD_BIBLE`·`INNER_VOICES`·`CHARACTERS`) 확정, `IDEA_INBOX` 기록, `SESSION_ANCHOR.md` v1 작성, Drive 동기화 맵 편입
-- **Modified:** `01_LORE_SSOT/*`, `02_ANCHOR_PACK/SESSION_ANCHOR.md`, `IDEA_INBOX.md`, `ROADMAP.md`, `CURRENT_CONTEXT.md`, `05_TOOLS/drive_sync_map.json`
-- **Next Single Action:** Phase 1 사건 카드·선택지·내면 개입 스키마(`04_CONTENT/schema/`) 확정 및 3일 파일럿 착수
-- **Open Decisions:** 프로젝트 정식 가제(코드네임) 확정
+- **Active Phase:** Phase 1 — Text Micro-Pilot (1단계 엔진·스키마 완료)
+- **Completed:** Phase 1 스택 확정(순수 HTML/CSS/ES Module JS + JSON + Python 검증기, MVP 후 재검토 예정), 스키마 v1(`card_schema_v1.json`)·검증기/번들러(`validate_content.py`)·최소 엔진(`03_ENGINE/`)·더미 3장 스모크 테스트 구축 및 통과
+- **Modified:** `04_CONTENT/schema/card_schema_v1.json`, `05_TOOLS/validate_content.py`, `03_ENGINE/*`, `04_CONTENT/chapters/pilot_smoke_test.json`, `ROADMAP.md`, `CURRENT_CONTEXT.md`
+- **Next Single Action:** Phase 1 정식 3일 생존 파일럿 사건 카드 15~20장 및 핵심 딜레마 2개(`04_CONTENT/chapters/`) 작성
+- **Open Decisions:** 프로젝트 정식 가제(코드네임) 확정, Phase 1 MVP 통과 후 기술 스택 재검토

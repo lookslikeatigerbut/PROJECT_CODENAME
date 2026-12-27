@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PROJECT_CODENAME — Text Micro-Pilot</title>
+    <link rel="stylesheet" href="./ui/style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="top-bar">
+        <div class="header-row">
+          <h1 id="chapter-title" class="chapter-title">Loading…</h1>
+          <span id="time-badge" class="time-badge"></span>
+        </div>
+        <div id="resource-bar" class="resource-bar" aria-label="Resources"></div>
+      </header>
+
+      <main>
+        <div id="error-box" class="error-box" role="alert" hidden></div>
+        <div id="card-container" aria-live="polite"></div>
+      </main>
+    </div>
+
+    <script src="./generated/content_bundle.js"></script>
+    <script type="module" src="./ui/renderer.js"></script>
+  </body>
+</html>

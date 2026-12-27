@@ -2,7 +2,7 @@
 > 세부 창작 원칙과 킬스위치는 `GAME_CHARTER.md`, 디렉토리 구조와 작업 규칙은 `AGENTS.md`를 따른다.
 
 ## 현재 단계
-- **Active Phase:** `Phase 0 완료 → Phase 1 — Text Micro-Pilot 진입 준비`
+- **Active Phase:** `Phase 1 — Text Micro-Pilot (엔진·스키마 완료 → 3일 파일럿 카드 작성)`
 
 ## Phase 0 — Foundation (레포·헌장·최소 세계관)
 - [x] 초기 디렉토리 구조 및 `AGENTS.md` / `GAME_CHARTER.md` 세팅
@@ -13,9 +13,9 @@
 - **Exit Gate:** 전체 백과사전을 쓰지 않고, Phase 1(3일 생존 파일럿)을 작성할 수 있는 최소 설정만 확정되면 즉시 Phase 1 전환.
 
 ## Phase 1 — Text Micro-Pilot (최우선 재미 검증 게이트)
-- [ ] `04_CONTENT/schema/` — 사건 카드·선택지·내면 개입 스키마 v1 확정
-- [ ] `03_ENGINE/` — 그래픽·음악 없는 최소 클릭형 텍스트 플레이어 구현
-- [ ] `05_TOOLS/validate_content.py` — 분기·태그·플래그 0토큰 검증기 구현
+- [x] `04_CONTENT/schema/` — 사건 카드·선택지·내면 개입 스키마 v1 확정
+- [x] `03_ENGINE/` — 그래픽·음악 없는 최소 클릭형 텍스트 플레이어 구현
+- [x] `05_TOOLS/validate_content.py` — 분기·태그·플래그 0토큰 검증기 구현
 - [ ] `04_CONTENT/chapters/` — 3일 생존 / 사건 카드 15~20장 / 핵심 딜레마 2개 작성
 - [ ] 챕터 단위 독립 톤 검수(Pass 1/2) 및 직접·소수 플레이테스트(`06_REVIEWS/`)
 - **Exit Gate (Fun Killswitch):** 플레이어가 선택지 앞에서 실제로 망설이고 내면 목소리의 매력을 체감하는지 확인. 미달 시 코어 루프·호흡 재설계.

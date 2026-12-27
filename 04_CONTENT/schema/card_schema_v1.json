@@ -1,0 +1,233 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "card_schema_v1.json",
+  "title": "PROJECT_CODENAME Chapter Card Schema v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "chapter_id",
+    "title",
+    "start_card_id",
+    "initial_resources",
+    "cards"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "chapter_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "start_card_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "initial_resources": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["funds", "exposure", "trust", "morale"],
+      "properties": {
+        "funds": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "exposure": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "trust": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "morale": { "type": "integer", "minimum": 0, "maximum": 100 }
+      }
+    },
+    "ui_labels": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "resources": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "funds": { "type": "string", "minLength": 1 },
+            "exposure": { "type": "string", "minLength": 1 },
+            "trust": { "type": "string", "minLength": 1 },
+            "morale": { "type": "string", "minLength": 1 }
+          }
+        },
+        "voices": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "CAUSE": { "type": "string", "minLength": 1 },
+            "CONSCIENCE": { "type": "string", "minLength": 1 },
+            "SUSPICION": { "type": "string", "minLength": 1 },
+            "SURVIVAL": { "type": "string", "minLength": 1 }
+          }
+        },
+        "speakers": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "PROTAGONIST": { "type": "string", "minLength": 1 },
+            "AGENT_FIELD": { "type": "string", "minLength": 1 },
+            "AGENT_LIAISON": { "type": "string", "minLength": 1 },
+            "CIVILIAN_CONTACT": { "type": "string", "minLength": 1 },
+            "DOCUMENT": { "type": "string", "minLength": 1 },
+            "NARRATOR": { "type": "string", "minLength": 1 }
+          }
+        },
+        "time_slots": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "AM": { "type": "string", "minLength": 1 },
+            "PM": { "type": "string", "minLength": 1 },
+            "NIGHT": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    },
+    "cards": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/card"
+      }
+    }
+  },
+  "$defs": {
+    "resource_bounds": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "funds": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "exposure": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "trust": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "morale": { "type": "integer", "minimum": 0, "maximum": 100 }
+      }
+    },
+    "condition": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "require_flags": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "forbid_flags": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "min_resources": { "$ref": "#/$defs/resource_bounds" },
+        "max_resources": { "$ref": "#/$defs/resource_bounds" }
+      }
+    },
+    "voice_comment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["voice", "text"],
+      "properties": {
+        "voice": {
+          "type": "string",
+          "enum": ["CAUSE", "CONSCIENCE", "SUSPICION", "SURVIVAL"]
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "show_if": { "$ref": "#/$defs/condition" }
+      }
+    },
+    "choice_effects": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["next_card_id"],
+      "properties": {
+        "funds": { "type": "integer" },
+        "exposure": { "type": "integer" },
+        "trust": { "type": "integer" },
+        "morale": { "type": "integer" },
+        "set_flags": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "unset_flags": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "next_card_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "choice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label", "effects"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "label": { "type": "string", "minLength": 1 },
+        "require": { "$ref": "#/$defs/condition" },
+        "effects": { "$ref": "#/$defs/choice_effects" },
+        "aftermath": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "card": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "day",
+        "time_slot",
+        "kind",
+        "speaker",
+        "title",
+        "body",
+        "voices",
+        "choices"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "day": { "type": "integer", "minimum": 1, "maximum": 3 },
+        "time_slot": {
+          "type": "string",
+          "enum": ["AM", "PM", "NIGHT"]
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["event", "dilemma", "ending"]
+        },
+        "speaker": {
+          "type": "string",
+          "enum": [
+            "PROTAGONIST",
+            "AGENT_FIELD",
+            "AGENT_LIAISON",
+            "CIVILIAN_CONTACT",
+            "DOCUMENT",
+            "NARRATOR"
+          ]
+        },
+        "title": { "type": "string", "minLength": 1 },
+        "body": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "voices": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/voice_comment" }
+        },
+        "choices": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/choice" }
+        },
+        "conditions": { "$ref": "#/$defs/condition" }
+      }
+    }
+  }
+}

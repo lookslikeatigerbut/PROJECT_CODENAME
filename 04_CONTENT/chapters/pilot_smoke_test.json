@@ -1,0 +1,158 @@
+{
+  "schema_version": "1.0",
+  "chapter_id": "pilot_smoke_test",
+  "title": "[SMOKE TEST] 3장 구조 검증 더미",
+  "start_card_id": "smoke_01_event",
+  "initial_resources": {
+    "funds": 50,
+    "exposure": 20,
+    "trust": 50,
+    "morale": 50
+  },
+  "ui_labels": {
+    "resources": {
+      "funds": "자금·물자",
+      "exposure": "노출도",
+      "trust": "신뢰",
+      "morale": "민심"
+    },
+    "voices": {
+      "CAUSE": "대의",
+      "CONSCIENCE": "양심",
+      "SUSPICION": "의심",
+      "SURVIVAL": "생존"
+    },
+    "speakers": {
+      "PROTAGONIST": "조직 책임자",
+      "AGENT_FIELD": "실무 요원",
+      "AGENT_LIAISON": "내부 연결자",
+      "CIVILIAN_CONTACT": "외부 민간 접선원",
+      "DOCUMENT": "암호 전문",
+      "NARRATOR": "상황 기록"
+    },
+    "time_slots": {
+      "AM": "오전",
+      "PM": "오후",
+      "NIGHT": "심야"
+    }
+  },
+  "cards": [
+    {
+      "id": "smoke_01_event",
+      "day": 1,
+      "time_slot": "AM",
+      "kind": "event",
+      "speaker": "DOCUMENT",
+      "title": "[더미 01] 봉쇄 예고 전문 도착",
+      "body": [
+        "스모크 테스트용 이벤트 카드입니다.",
+        "본문 줄 호흡과 내면 목소리, 플래그 설정 전이를 확인합니다."
+      ],
+      "voices": [
+        {
+          "voice": "CAUSE",
+          "text": "[더미·대의] 지체하지 말고 다음 절차를 확인하십시오."
+        },
+        {
+          "voice": "SURVIVAL",
+          "text": "[더미·생존] 노출도 수치가 오르기 전에 대비가 필요합니다."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c_read_briefing",
+          "label": "전문을 접수하고 다음 단계로 이동 (노출도 +5)",
+          "effects": {
+            "exposure": 5,
+            "set_flags": ["smoke_briefing_read"],
+            "next_card_id": "smoke_02_dilemma"
+          },
+          "aftermath": "전문을 소각하고 책상 위에 기록을 남겼습니다. 다음 보고가 도착합니다."
+        }
+      ]
+    },
+    {
+      "id": "smoke_02_dilemma",
+      "day": 1,
+      "time_slot": "PM",
+      "kind": "dilemma",
+      "speaker": "AGENT_FIELD",
+      "title": "[더미 02] 자원·플래그 분기 테스트",
+      "body": [
+        "스모크 테스트용 딜레마 카드입니다.",
+        "두 선택지가 서로 다른 자원 변동과 플래그를 기록하는지 확인합니다."
+      ],
+      "conditions": {
+        "require_flags": ["smoke_briefing_read"]
+      },
+      "voices": [
+        {
+          "voice": "CONSCIENCE",
+          "text": "[더미·양심] 무리한 지시는 현장 인원에게 부담을 줍니다."
+        },
+        {
+          "voice": "SUSPICION",
+          "text": "[더미·의심] 조건부 목소리(show_if)가 정상 표시되는지 확인하십시오.",
+          "show_if": {
+            "require_flags": ["smoke_briefing_read"]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "c_approve_risk",
+          "label": "강행 승인 (자금 -10, 노출도 +10, 신뢰 +10)",
+          "effects": {
+            "funds": -10,
+            "exposure": 10,
+            "trust": 10,
+            "set_flags": ["smoke_chose_risk"],
+            "next_card_id": "smoke_03_ending"
+          },
+          "aftermath": "강행 지시에 서명했습니다. 자금을 소모한 대신 조직 내부의 결속을 얻었습니다."
+        },
+        {
+          "id": "c_hold_back",
+          "label": "보류 지시 (자금 +5, 노출도 -5, 민심 -10)",
+          "effects": {
+            "funds": 5,
+            "exposure": -5,
+            "morale": -10,
+            "set_flags": ["smoke_chose_hold"],
+            "next_card_id": "smoke_03_ending"
+          },
+          "aftermath": "지시를 보류하고 노출을 줄였습니다. 외부의 기대가 다소 식었습니다."
+        }
+      ]
+    },
+    {
+      "id": "smoke_03_ending",
+      "day": 1,
+      "time_slot": "NIGHT",
+      "kind": "ending",
+      "speaker": "PROTAGONIST",
+      "title": "[더미 03] 스모크 테스트 종료",
+      "body": [
+        "3장 구조(event → dilemma → ending) 전이가 완료되었습니다.",
+        "상단 자원 수치와 아래 조건부 목소리 분기를 확인하십시오."
+      ],
+      "voices": [
+        {
+          "voice": "CAUSE",
+          "text": "[분기 확인] 강행 승인 플래그(smoke_chose_risk)가 활성화되었습니다.",
+          "show_if": {
+            "require_flags": ["smoke_chose_risk"]
+          }
+        },
+        {
+          "voice": "SURVIVAL",
+          "text": "[분기 확인] 보류 지시 플래그(smoke_chose_hold)가 활성화되었습니다.",
+          "show_if": {
+            "require_flags": ["smoke_chose_hold"]
+          }
+        }
+      ],
+      "choices": []
+    }
+  ]
+}

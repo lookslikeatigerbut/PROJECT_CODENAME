@@ -1,0 +1,241 @@
+:root {
+  color-scheme: dark;
+  --bg: #141311;
+  --surface: #1d1b18;
+  --surface-alt: #25221d;
+  --border: #3a352e;
+  --text: #e8e2d5;
+  --muted: #a39b8b;
+  --accent: #c59b5f;
+  --voice-cause: #8ea8c3;
+  --voice-conscience: #c78f7a;
+  --voice-suspicion: #c4a35a;
+  --voice-survival: #8aa884;
+  --pos: #8aa884;
+  --neg: #d17a6f;
+  --err-bg: #2c1715;
+  --err-border: #a3443c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  line-height: 1.65;
+}
+
+.app-shell {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+.top-bar {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 14px;
+  margin-bottom: 24px;
+}
+
+.header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.chapter-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.time-badge {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+}
+
+.resource-bar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.resource-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.resource-name {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.resource-value {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.resource-delta {
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.delta-pos {
+  color: var(--pos);
+}
+
+.delta-neg {
+  color: var(--neg);
+}
+
+.card,
+.aftermath-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 24px 20px;
+}
+
+.card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  font-size: 0.8rem;
+}
+
+.speaker-badge {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.kind-badge {
+  color: var(--muted);
+  border: 1px solid var(--border);
+  padding: 1px 6px;
+  font-size: 0.72rem;
+}
+
+.card-title {
+  margin: 0 0 16px;
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+
+.card-body p,
+.aftermath-text {
+  margin: 0 0 10px;
+  font-size: 1rem;
+}
+
+.voices-box {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.voice-item {
+  background: var(--surface-alt);
+  border-left: 3px solid var(--border);
+  padding: 10px 12px;
+}
+
+.voice-cause {
+  border-left-color: var(--voice-cause);
+}
+
+.voice-conscience {
+  border-left-color: var(--voice-conscience);
+}
+
+.voice-suspicion {
+  border-left-color: var(--voice-suspicion);
+}
+
+.voice-survival {
+  border-left-color: var(--voice-survival);
+}
+
+.voice-tag {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.voice-text {
+  margin: 0;
+  font-size: 0.94rem;
+}
+
+.choices-box {
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.choice-btn {
+  width: 100%;
+  text-align: left;
+  background: var(--surface-alt);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 12px 14px;
+  font-size: 0.96rem;
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+.choice-btn:hover:not(:disabled),
+.choice-btn:focus-visible:not(:disabled) {
+  border-color: var(--accent);
+  outline: none;
+}
+
+.choice-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.primary-btn {
+  border-color: var(--accent);
+  text-align: center;
+  font-weight: 600;
+}
+
+.delta-summary {
+  margin: 14px 0 18px;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.error-box {
+  background: var(--err-bg);
+  border: 1px solid var(--err-border);
+  padding: 16px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.9rem;
+  white-space: pre-wrap;
+}
+
+@media (max-width: 520px) {
+  .resource-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
