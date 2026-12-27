@@ -2,14 +2,14 @@
 > 세부 창작 원칙과 킬스위치는 `GAME_CHARTER.md`, 디렉토리 구조와 작업 규칙은 `AGENTS.md`를 따른다.
 
 ## 현재 단계
-- **Active Phase:** `Phase 0 — Foundation` (초기 레포 부트스트랩 완료 직후)
+- **Active Phase:** `Phase 0 완료 → Phase 1 — Text Micro-Pilot 진입 준비`
 
 ## Phase 0 — Foundation (레포·헌장·최소 세계관)
 - [x] 초기 디렉토리 구조 및 `AGENTS.md` / `GAME_CHARTER.md` 세팅
-- [ ] `01_LORE_SSOT/WORLD_BIBLE.md` — 첫 테스트 챕터 구동용 최소 세계관 1장 확정
-- [ ] `01_LORE_SSOT/INNER_VOICES.md` — 내면의 목소리 4~6개 성격·말투·대립 축 확정
-- [ ] `01_LORE_SSOT/CHARACTERS.md` — 첫 테스트 챕터 주인공 위치 및 핵심 인물 2~3명 정의
-- [ ] `02_ANCHOR_PACK/SESSION_ANCHOR.md` — 웹 세션 주입용 경량 앵커 팩 v1 생성
+- [x] `01_LORE_SSOT/WORLD_BIBLE.md` — 첫 테스트 챕터 구동용 최소 세계관 1장 확정
+- [x] `01_LORE_SSOT/INNER_VOICES.md` — 내면의 목소리 4~6개 성격·말투·대립 축 확정
+- [x] `01_LORE_SSOT/CHARACTERS.md` — 첫 테스트 챕터 주인공 위치 및 핵심 인물 2~3명 정의
+- [x] `02_ANCHOR_PACK/SESSION_ANCHOR.md` — 웹 세션 주입용 경량 앵커 팩 v1 생성
 - **Exit Gate:** 전체 백과사전을 쓰지 않고, Phase 1(3일 생존 파일럿)을 작성할 수 있는 최소 설정만 확정되면 즉시 Phase 1 전환.
 
 ## Phase 1 — Text Micro-Pilot (최우선 재미 검증 게이트)
