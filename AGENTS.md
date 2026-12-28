@@ -16,6 +16,7 @@ PROJECT_CODENAME/
 ├── AGENTS.md                   # 경량 거버넌스, 디렉토리 구조 정본, 분할 세션·검수 프로토콜
 ├── GAME_CHARTER.md             # 창작 헌장, Frozen Pillars, 볼륨 상한 & 재미 킬스위치
 ├── ROADMAP.md                  # Phase 0~3 마일스톤 및 단계별 통과 기준
+├── DESIGN_MAP_100.md           # 100문항 참고 설계 지도 및 MVP 결정 로그
 ├── CURRENT_CONTEXT.md          # 비권위 화이트보드 (새 세션 진입점, 현재 작업·다음 액션)
 ├── IDEA_INBOX.md               # 미채택 아이디어·문장·사건 메모 격리함
 │
@@ -52,6 +53,7 @@ PROJECT_CODENAME/
 | 작업·검수 거버넌스·디렉토리 구조 | `AGENTS.md` | Director 전용 |
 | 세계관·인물·내면 목소리·모티브 | `01_LORE_SSOT/*.md` | 타 문서에 복제 금지, 링크·참조만 허용 |
 | 사건 카드·분기 스키마 | `04_CONTENT/schema/*.json` | 엔진·콘텐츠 공통 계약 |
+| 참고 설계 지도·결정 로그 | `DESIGN_MAP_100.md` | Director 확정 항목만 LOCKED |
 | 현재 진행 상태 | `CURRENT_CONTEXT.md` | 비권위 화이트보드 (세션 종료 시 10줄 이내 갱신) |
 | 미채택 아이디어 | `IDEA_INBOX.md` | 정본 오염 방지용 격리 공간 |
 
