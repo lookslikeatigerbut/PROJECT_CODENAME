@@ -2,7 +2,7 @@
 > 세부 창작 원칙과 킬스위치는 `GAME_CHARTER.md`, 디렉토리 구조와 작업 규칙은 `AGENTS.md`를 따른다.
 
 ## 현재 단계
-- **Active Phase:** `Phase 1 — Text Micro-Pilot (17장 파일럿 완료 → 플레이테스트·톤 검수)`
+- **Active Phase:** `Phase 1 — Fun Killswitch 발동 → 설계 재정비 대기 (프로토타입 동결)`
 
 ## Phase 0 — Foundation (레포·헌장·최소 세계관)
 - [x] 초기 디렉토리 구조 및 `AGENTS.md` / `GAME_CHARTER.md` 세팅
@@ -17,7 +17,8 @@
 - [x] `03_ENGINE/` — 그래픽·음악 없는 최소 클릭형 텍스트 플레이어 구현
 - [x] `05_TOOLS/validate_content.py` — 분기·태그·플래그 0토큰 검증기 구현
 - [x] `04_CONTENT/chapters/` — 3일 생존 / 사건 카드 15~20장 / 핵심 딜레마 2개 작성
-- [ ] 챕터 단위 독립 톤 검수(Pass 1/2) 및 직접·소수 플레이테스트(`06_REVIEWS/`)
+- [ ] `[보류/재정비 대기]` 챕터 단위 독립 톤 검수(Pass 1/2) 및 직접·소수 플레이테스트(`06_REVIEWS/2026-12-28_phase1_design_reset.md` 판정 완료)
+- **선행 게이트 (Design Reset):** Director 레퍼런스·한국적 색채 설계 메모 수령 → `GAME_CHARTER.md`·`ROADMAP.md` 재정비 완료 전까지 프로토타입 수정·추가 제작 동결.
 - **Exit Gate (Fun Killswitch):** 플레이어가 선택지 앞에서 실제로 망설이고 내면 목소리의 매력을 체감하는지 확인. 미달 시 코어 루프·호흡 재설계.
 
 ## Phase 2 — Core Freeze & Visual / Inheritance
