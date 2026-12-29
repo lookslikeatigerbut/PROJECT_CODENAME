@@ -6,6 +6,7 @@
 - **Architect (Web Gemini Pro / 고추론 세션):** 세계관 구조화, 역사 모티브 대조, 딜레마 레드팀, 시스템·스키마 설계, 챕터 단위 독립 톤 검수.
 - **Worker (Antigravity / 코딩 에이전트):** 승인된 스키마 기반 `03_ENGINE/` 구현, `04_CONTENT/` 반영, `05_TOOLS/` 0토큰 검증 스크립트 실행.
 - **Cross-Check Archive (NotebookLM + Google Drive 미러):** 누적된 정본 및 챕터 문서 간 설정 충돌 교차 질의 전용 (정본 직접 수정 불가).
+- **창작 주권 규칙 (v2 · 2026-12-29 확정):** AI는 배경·스토리·인물·내면 목소리·대사 초안을 직접 작성·대필하지 않는다. AI의 역할은 사료 검증(출처 명시), 모순 점검, 질문·레드팀 피드백, 확정 내용 정리·구조화로 한정한다.
 
 ## 2. Repository Directory Structure (SSOT)
 레포지토리 구조 변경 시 본 섹션을 단일 정본으로 함께 갱신한다.
@@ -21,9 +22,12 @@ PROJECT_CODENAME/
 ├── IDEA_INBOX.md               # 미채택 아이디어·문장·사건 메모 격리함
 │
 ├── 01_LORE_SSOT/               # 세계관·서사 단일 정본 (One Fact = One Write Authority)
-│   ├── WORLD_BIBLE.md          # 가상 근대 시대·공간·권력 구조 정본
-│   ├── INNER_VOICES.md         # 내면의 목소리 사전 (성격·말투·대립 축·금지 어조)
-│   ├── CHARACTERS.md           # 인물 설정·관계·회차별 변화
+│   ├── CH1_HISTORICAL_RESEARCH.md   # 챕터 1 압축 사료 조사 (사실·출처·각색 경계 정본)
+│   ├── CH1_SYNOPSIS.md              # 챕터 1 시놉시스 1장 (5단계·패턴 2 분기·후일담 정본)
+│   ├── CH1_CHARACTERS_AND_VOICES.md # 챕터 1 핵심 인물 3명(+주인공) & 내면 목소리 3종 정본
+│   ├── WORLD_BIBLE.md          # [v1 구안 보관] 가상 근대 시대·공간·권력 구조 초안
+│   ├── INNER_VOICES.md         # [v1 구안 보관] 내면의 목소리 구 사전
+│   ├── CHARACTERS.md           # [v1 구안 보관] 인물 구 설정
 │   ├── MOTIF_MAPPING.md        # 실제 역사 사료 vs 가상 세계 변주 대조표 (아카이브 연계)
 │   └── ART_AUDIO_GUIDE.md      # Phase 2 이후 화풍·시각 금지선·사운드 톤 정본
 │
